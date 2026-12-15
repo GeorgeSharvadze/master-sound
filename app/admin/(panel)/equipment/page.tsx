@@ -40,7 +40,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
             <div className="min-w-0 flex-1">
               <Link href={`/admin/equipment/${r.id}`} className="font-bold hover:text-red">{r.name_ka}</Link>
               <div className="text-xs text-steel">
-                {r.categories?.name_ka} · {r.quantity} ც.{r.price_from != null ? ` · ${r.price_from} ₾-დან` : ""}
+                {r.categories?.name_ka}, {r.quantity} ც.{r.price_from != null ? `, ${r.price_from} ₾-დან` : ""}
               </div>
             </div>
             <form action={moveEquipment} className="flex gap-1">

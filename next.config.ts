@@ -15,6 +15,19 @@ const nextConfig: NextConfig = {
     // Equipment photo uploads go through a Server Action (Vercel caps bodies at 4.5 MB).
     serverActions: { bodySizeLimit: "4.5mb" },
   },
+  // Security headers (carried over from the original static site's vercel.json).
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
+  },
   images: {
     // Equipment photos from the Supabase Storage "equipment" bucket.
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],

@@ -151,7 +151,7 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
           </div>
           <div className="full">
             <button className="btn" type="submit" disabled={pending}>
-              {pending ? "იგზავნება…" : "მოთხოვნის გაგზავნა"}
+              {pending ? "იგზავნება…" : "შეტყობინების მომზადება"}
             </button>
             {state.status === "error" && (
               <p role="alert" style={{ margin: "12px 0 0", color: "#ff8a80" }}>{state.message}</p>
