@@ -58,7 +58,7 @@ export async function getSets(): Promise<EventSet[]> {
     console.error("getSets fallback", error);
     return FALLBACK_SETS;
   }
-  return data as EventSet[];
+  return (data as EventSet[]).map((s) => ({ ...s, short_ka: s.short_ka ?? [] }));
 }
 
 export async function getSettings(): Promise<Settings> {

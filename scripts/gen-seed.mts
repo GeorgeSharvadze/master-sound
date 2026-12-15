@@ -1,4 +1,4 @@
-// Generates supabase/seed SQL from lib/fallback.ts (the texts of the original index.html).
+// Generates supabase/seed SQL from lib/fallback.ts (the texts of legacy/index.html).
 // Run: node scripts/gen-seed.mts > supabase/migrations/<ts>_seed.sql
 import { FALLBACK_CATEGORIES, FALLBACK_EQUIPMENT, FALLBACK_SETS, FALLBACK_SETTINGS } from "../lib/fallback.ts";
 
@@ -17,11 +17,11 @@ out.push(FALLBACK_EQUIPMENT.map((e) =>
 ).join(",\n"));
 out.push(") as v(cat, brand, model, badge, name_ka, specs, description_ka, sort)");
 out.push("join public.categories c on c.slug = v.cat");
-out.push("where not exists (select 1 from public.equipment e where e.name_ka = v.name_ka);\n");
+out.push("where not exists (select 1 from public.equipment e where e.badge = v.badge);\n");
 
-out.push("insert into public.sets (code, name, audience_ka, screen_ka, stage_ka, roof_ka, light_ka, sound_ka, is_featured, sort) values");
+out.push("insert into public.sets (code, name, audience_ka, screen_ka, stage_ka, roof_ka, light_ka, sound_ka, short_ka, is_featured, sort) values");
 out.push(FALLBACK_SETS.map((s) =>
-  `  (${[s.code, s.name, s.audience_ka, s.screen_ka, s.stage_ka, s.roof_ka, s.light_ka, s.sound_ka].map(q).join(", ")}, ${s.is_featured}, ${s.sort})`,
+  `  (${[s.code, s.name, s.audience_ka, s.screen_ka, s.stage_ka, s.roof_ka, s.light_ka, s.sound_ka].map(q).join(", ")}, ${arr(s.short_ka)}, ${s.is_featured}, ${s.sort})`,
 ).join(",\n") + "\non conflict (code) do nothing;\n");
 
 out.push("insert into public.settings (key, value) values");

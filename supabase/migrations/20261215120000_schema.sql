@@ -15,7 +15,7 @@ create table public.equipment (
   category_id uuid not null references public.categories(id) on delete restrict,
   brand text,
   model text,
-  badge text not null default '',          -- Latin label on the photo placeholder (JBL, WASH, …)
+  badge text not null default '',          -- Latin label in the tech rider (JBL VTX A12, Wash MH, …)
   name_ka text not null,
   specs text[] not null default '{}',
   description_ka text not null default '',
@@ -39,6 +39,7 @@ create table public.sets (
   roof_ka text not null default '',
   light_ka text not null default '',
   sound_ka text not null default '',
+  short_ka text[] not null default '{}',   -- short values under the 5 console faders
   price_from numeric(10,2) check (price_from is null or price_from >= 0),
   is_featured boolean not null default false,
   sort int not null default 0,

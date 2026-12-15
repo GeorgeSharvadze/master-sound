@@ -23,7 +23,7 @@ export function EquipmentForm({ item, categories }: { item: EquipmentFormValues;
           {categories.map((c) => (<option key={c.id} value={c.id}>{c.name_ka}</option>))}
         </select>
       </label>
-      <label>ბეჯი ფოტოს ნაცვლად (Latin)<input name="badge" maxLength={16} defaultValue={item.badge} placeholder="JBL, WASH…" /></label>
+      <label>სახელი რაიდერში (ლათინურად)<input name="badge" required maxLength={40} defaultValue={item.badge} placeholder="JBL VTX A12, Wash MH…" /></label>
       <label>ბრენდი<input name="brand" defaultValue={item.brand ?? ""} placeholder="JBL" /></label>
       <label>მოდელი<input name="model" defaultValue={item.model ?? ""} placeholder="VTX A12" /></label>
       <label className="md:col-span-2">

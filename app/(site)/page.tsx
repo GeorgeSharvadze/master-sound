@@ -1,11 +1,10 @@
 import { cacheLife } from "next/cache";
 import { Catalog } from "@/components/site/Catalog";
 import { Contact } from "@/components/site/Contact";
-import { Events } from "@/components/site/Events";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Process } from "@/components/site/Process";
+import { How } from "@/components/site/How";
 import { ServicesCarousel } from "@/components/site/ServicesCarousel";
 import { Sets } from "@/components/site/Sets";
 import { getCatalog, getSets, getSettings } from "@/lib/data";
@@ -32,8 +31,7 @@ export default async function Home() {
         <ServicesCarousel />
         <Sets sets={sets} />
         <Catalog categories={categories} equipment={equipment} />
-        <Events />
-        <Process />
+        <How />
         <Contact whatsapp={settings.whatsapp} phones={[settings.whatsapp, settings.phone2]} />
       </main>
       <Footer settings={settings} year={year} />

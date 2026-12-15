@@ -14,19 +14,14 @@ export function Footer({ settings, year }: { settings: Settings; year: number })
           <FaderIcon />
           <span style={{ color: "#F4F4F2" }}>MASTER<br />SOUND</span>
         </a>
-        <span>© {year} Master Sound · თბილისი</span>
-        <span>
-          {social.map(([name, url], i) => (
-            <span key={name}>
-              {i > 0 && " · "}
-              {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
-              ) : (
-                name
-              )}
-            </span>
+        <span>© {year} Master Sound, თბილისი</span>
+        <nav style={{ display: "flex", gap: 20 }}>
+          {social.map(([name, url]) => (
+            <a key={name} href={url || "#"} {...(url ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {name}
+            </a>
           ))}
-        </span>
+        </nav>
       </div>
     </footer>
   );

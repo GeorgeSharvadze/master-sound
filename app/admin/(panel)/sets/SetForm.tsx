@@ -14,6 +14,8 @@ const FIELDS = [
   ["sound_ka", "ხმა"],
 ] as const;
 
+const SHORT = ["ეკრანი", "სცენა", "გადახურვა", "განათება", "ხმა"];
+
 export function SetForm({ set }: { set: EventSet }) {
   const [state, action] = useActionState<FormState, FormData>(saveSet, {});
   return (
@@ -26,11 +28,15 @@ export function SetForm({ set }: { set: EventSet }) {
       {FIELDS.map(([k, label]) => (
         <label key={k}>{label}<input name={k} defaultValue={set[k]} /></label>
       ))}
-      <label>ფასი ₾-დან (ცარიელი = არ ჩანს)<input name="price_from" inputMode="decimal" defaultValue={set.price_from ?? ""} /></label>
-      <label className="!flex items-center gap-2">
-        <input type="checkbox" name="is_featured" defaultChecked={set.is_featured} className="!min-h-0 w-5 h-5" />
-        POPULAR (გამოკვეთილი)
-      </label>
+      <fieldset className="grid gap-2">
+        <legend className="text-sm font-medium">მოკლე მნიშვნელობები ფეიდერებზე</legend>
+        <div className="grid grid-cols-5 gap-2">
+          {SHORT.map((label, i) => (
+            <label key={label} className="text-xs">{label}<input name={`short_${i}`} maxLength={12} defaultValue={set.short_ka?.[i] ?? ""} /></label>
+          ))}
+        </div>
+      </fieldset>
+      <label>ფასი ₾-დან (ცარიელი = არ ჩანს საიტზე)<input name="price_from" inputMode="decimal" defaultValue={set.price_from ?? ""} /></label>
       <div className="flex flex-wrap items-center gap-4">
         <Submit>შენახვა</Submit>
         <Notice ok={state.ok} error={state.error} />

@@ -11,43 +11,43 @@ on conflict (slug) do update set name_ka = excluded.name_ka, sort = excluded.sor
 
 insert into public.equipment (category_id, brand, model, badge, name_ka, specs, description_ka, quantity, is_active, sort)
 select c.id, v.brand, v.model, v.badge, v.name_ka, v.specs, v.description_ka, 1, true, v.sort from (values
-  ('SOUND', 'JBL', 'VTX A12', 'JBL', 'JBL VTX A12', array['Line array', '3-ზოლიანი']::text[], 'პროფესიონალური line array მოდული დიდი კონცერტებისა და ფესტივალებისთვის.', 1),
-  ('SOUND', 'JBL', 'VTX B28', 'JBL', 'JBL VTX B28', array['საბვუფერი', '2×18″']::text[], 'ორმაგი 18-დიუმიანი საბვუფერი VTX სისტემისთვის — ღრმა, მძლავრი ბასი.', 2),
-  ('SOUND', 'JBL', 'SRX835P', 'JBL', 'JBL SRX835P', array['აქტიური', '3-ზოლიანი 15″']::text[], 'მძლავრი აქტიური დინამიკი საშუალო და დიდი ღონისძიებებისთვის.', 3),
-  ('SOUND', 'JBL', 'SRX828SP', 'JBL', 'JBL SRX828SP', array['აქტიური საბვუფერი', '2×18″']::text[], 'აქტიური ორმაგი საბვუფერი SRX სერიისთვის.', 4),
-  ('SOUND', 'JBL', 'PRX915', 'JBL', 'JBL PRX915', array['აქტიური', '15″']::text[], 'უნივერსალური დინამიკი ქორწილებისა და კორპორატიული ღონისძიებებისთვის.', 5),
-  ('SOUND', 'JBL', 'PRX918XLF', 'JBL', 'JBL PRX918XLF', array['აქტიური საბვუფერი', '18″']::text[], 'კომპაქტური და მძლავრი საბვუფერი PRX სისტემისთვის.', 6),
-  ('SOUND', 'JBL', 'EON715', 'JBL', 'JBL EON715', array['აქტიური', '15″', 'Bluetooth']::text[], 'მსუბუქი დინამიკი მცირე ღონისძიებებისა და პრეზენტაციებისთვის.', 7),
-  ('SOUND', 'JBL', 'PRX ONE', 'JBL', 'JBL PRX ONE', array['სვეტური სისტემა', 'მიქშერით']::text[], 'სვეტური აკუსტიკა ჩაშენებული მიქშერით — კონფერენციები, ცერემონიები.', 8),
-  ('SOUND', 'JBL', 'SRX812P', 'JBL', 'JBL SRX812P', array['სცენის მონიტორი', '12″']::text[], 'მძლავრი მონიტორი სცენაზე მუსიკოსებისა და DJ-ისთვის.', 9),
-  ('SOUND', null, null, 'MIX', 'ციფრული მიქშერული პულტი', array['32 არხი', 'ცოცხალი ხმა']::text[], 'ციფრული პულტი ცოცხალი ბენდებისა და დიდი ღონისძიებებისთვის.', 10),
-  ('SOUND', null, null, 'MIC', 'უსადენო მიკროფონები', array['ხელის', 'ყურსასმენი', 'ლაველიერი']::text[], 'უსადენო მიკროფონების კომპლექტი წამყვანისთვის და სცენისთვის.', 11),
-  ('LIGHT', null, null, 'WASH', 'Wash moving head', array['LED', 'RGBW', 'zoom']::text[], 'ფართო, თანაბარი ფერადი შუქი სცენისა და დარბაზისთვის.', 12),
-  ('LIGHT', null, null, 'BEAM', 'Beam moving head', array['ვიწრო სხივი', 'პრიზმა']::text[], 'მკვეთრი სხივები ჰაერში — კონცერტისა და ცეკვის ზონის ეფექტი.', 13),
-  ('LIGHT', null, null, 'SPOT', 'Spot moving head', array['გობო', 'ფოკუსი']::text[], 'გობო-ნახატები და ზუსტი წერტილოვანი განათება სცენაზე.', 14),
-  ('LIGHT', null, null, 'UPLIGHT', 'უსადენო აფლაითები', array['ბატარეაზე', 'RGBWA+UV', 'უსადენო DMX']::text[], 'კედლების, სვეტებისა და დეკორის განათება — კაბელების გარეშე.', 15),
-  ('LIGHT', null, null, 'LED BAR', 'მეტრიანი LED ბარები', array['1 მ', 'პიქსელური']::text[], 'ხაზოვანი ეფექტები სცენის ფრონტზე, ტრასზე და ფასადზე.', 16),
-  ('LIGHT', null, null, 'PAR', 'LED PAR პროჟექტორები', array['RGBW', 'DMX']::text[], 'ფერადი ფონური განათება სცენისა და დარბაზისთვის.', 17),
-  ('LIGHT', null, null, 'STROBE', 'სტრობოსკოპი / ბლაინდერი', array['თეთრი', 'ციმციმი']::text[], 'დინამიკური ეფექტები კონცერტებისა და წვეულებებისთვის.', 18),
-  ('LIGHT', null, null, 'DMX', 'DMX მართვის პულტი', array['ოპერატორით']::text[], 'მთელი განათების ზუსტი მართვა და სცენარი ღონისძიებისთვის.', 19),
-  ('FX', null, null, 'HAZE', 'ნისლის აპარატი (Hazer)', array['თხელი ნისლი']::text[], 'სხივებს ჰაერში ხილულს ხდის — აუცილებელია beam-ებთან.', 20),
-  ('FX', null, null, 'SMOKE', 'კვამლის აპარატი', array['მძლავრი']::text[], 'სქელი კვამლი გამოსვლებისა და ეფექტური მომენტებისთვის.', 21),
-  ('FX', null, null, 'SPARK', 'ცივი ნაპერწკლები', array['უსაფრთხო', 'შიდა სივრცე']::text[], 'ცივი ნაპერწკლის ფონტანები — პირველი ცეკვა, გამოსვლა, ფინალი.', 22),
-  ('FX', null, null, 'LOW FOG', 'დაბალი ნისლი', array['„ღრუბლებზე ცეკვა“']::text[], 'იატაკზე გაწოლილი ნისლი პირველი ცეკვისთვის.', 23),
-  ('STAGE', null, null, 'STAGE', 'მოდულური სცენა', array['ალუმინი', '0,4–1,2 მ']::text[], 'ალუმინის პლატფორმები, რეგულირებადი სიმაღლე, კიბეები და skirt.', 24),
-  ('STAGE', null, null, 'RISER', 'DJ და ბენდის რაიზერები', array['მობილური']::text[], 'დაბალი პლატფორმები DJ-ისთვის, დრამისთვის და ბენდისთვის.', 25),
-  ('TRUSS', null, null, 'TRUSS', 'Box truss გადახურვა', array['შავი', 'ვერცხლისფერი', 'საფარით']::text[], 'ტრასის სახურავი წყალგაუმტარი საფარით და ბალასტით.', 26),
-  ('TRUSS', null, null, 'TOWER', 'ტრასის კოლონები', array['სადგამით']::text[], 'განათების, ეკრანებისა და დინამიკების დასაკიდი დგარები.', 27),
-  ('SCREEN', null, null, 'LED', 'LED ეკრანი', array['მოდულური', 'შიდა / გარე']::text[], 'სცენის ფონი, ვიდეო, ლოგო და ტრანსლაცია — სასურველი ზომით.', 28),
-  ('SCREEN', null, null, 'TV', 'ტელევიზორები სადგამით', array['55–75″']::text[], 'პრეზენტაციებისა და რეგისტრაციის ზონისთვის.', 29)
+  ('SOUND', 'JBL', 'VTX A12', 'JBL VTX A12', 'Line array მოდული', array['3-ზოლიანი', 'line array']::text[], 'დიდი კონცერტებისა და ფესტივალებისთვის.', 1),
+  ('SOUND', 'JBL', 'VTX B28', 'JBL VTX B28', 'საბვუფერი', array['2×18″']::text[], 'ღრმა ბასი VTX სისტემისთვის.', 2),
+  ('SOUND', 'JBL', 'SRX835P', 'JBL SRX835P', 'აქტიური დინამიკი', array['3-ზოლიანი', '15″']::text[], 'საშუალო და დიდი ღონისძიებები.', 3),
+  ('SOUND', 'JBL', 'SRX828SP', 'JBL SRX828SP', 'აქტიური საბვუფერი', array['2×18″']::text[], 'SRX სისტემის ბასი.', 4),
+  ('SOUND', 'JBL', 'PRX915', 'JBL PRX915', 'აქტიური დინამიკი', array['15″']::text[], 'ქორწილები და კორპორატიული ღონისძიებები.', 5),
+  ('SOUND', 'JBL', 'PRX918XLF', 'JBL PRX918XLF', 'აქტიური საბვუფერი', array['18″']::text[], 'კომპაქტური და მძლავრი.', 6),
+  ('SOUND', 'JBL', 'EON715', 'JBL EON715', 'აქტიური დინამიკი', array['15″', 'Bluetooth']::text[], 'მცირე ღონისძიებები და პრეზენტაციები.', 7),
+  ('SOUND', 'JBL', 'PRX ONE', 'JBL PRX ONE', 'სვეტური სისტემა', array['column', 'მიქშერი']::text[], 'კონფერენციები და ცერემონიები, ჩაშენებული მიქშერით.', 8),
+  ('SOUND', 'JBL', 'SRX812P', 'JBL SRX812P', 'სცენის მონიტორი', array['12″']::text[], 'მუსიკოსებისა და DJ-ისთვის.', 9),
+  ('SOUND', null, null, 'Digital mixer', 'ციფრული პულტი', array['32 არხი']::text[], 'ცოცხალი ბენდები და დიდი ღონისძიებები.', 10),
+  ('SOUND', null, null, 'Wireless mic', 'უსადენო მიკროფონები', array['ხელის', 'ყურსასმენი', 'ლაველიერი']::text[], 'წამყვანისთვის და სცენისთვის.', 11),
+  ('LIGHT', null, null, 'Wash MH', 'Wash moving head', array['RGBW', 'zoom']::text[], 'თანაბარი ფერადი შუქი სცენასა და დარბაზზე.', 12),
+  ('LIGHT', null, null, 'Beam MH', 'Beam moving head', array['ვიწრო სხივი', 'პრიზმა']::text[], 'მკვეთრი სხივები ჰაერში.', 13),
+  ('LIGHT', null, null, 'Spot MH', 'Spot moving head', array['გობო', 'ფოკუსი']::text[], 'გობო-ნახატები და წერტილოვანი შუქი.', 14),
+  ('LIGHT', null, null, 'Uplight', 'უსადენო აფლაითები', array['ბატარეა', 'RGBWA+UV', 'უსადენო DMX']::text[], 'კედლები, სვეტები და დეკორი კაბელების გარეშე.', 15),
+  ('LIGHT', null, null, 'LED bar 1m', 'მეტრიანი LED ბარები', array['1 მ', 'პიქსელური']::text[], 'ხაზოვანი ეფექტები სცენაზე, ტრასზე, ფასადზე.', 16),
+  ('LIGHT', null, null, 'LED PAR', 'LED PAR პროჟექტორები', array['RGBW', 'DMX']::text[], 'ფერადი ფონური განათება.', 17),
+  ('LIGHT', null, null, 'Strobe', 'სტრობი და ბლაინდერი', array['თეთრი']::text[], 'დინამიკური ეფექტები კონცერტებზე.', 18),
+  ('LIGHT', null, null, 'DMX', 'მართვის პულტი', array['ოპერატორი']::text[], 'მთელი განათების სცენარი, ოპერატორით.', 19),
+  ('FX', null, null, 'Hazer', 'ნისლის აპარატი', array['თხელი ნისლი']::text[], 'სხივებს ჰაერში ხილულს ხდის.', 20),
+  ('FX', null, null, 'Smoke', 'კვამლის აპარატი', array['მძლავრი']::text[], 'სქელი კვამლი გამოსვლებისთვის.', 21),
+  ('FX', null, null, 'Cold spark', 'ცივი ნაპერწკლები', array['შიდა სივრცე']::text[], 'პირველი ცეკვა, გამოსვლა, ფინალი.', 22),
+  ('FX', null, null, 'Low fog', 'დაბალი ნისლი', array['მძიმე ნისლი']::text[], 'იატაკზე გაწოლილი ნისლი პირველი ცეკვისთვის.', 23),
+  ('STAGE', null, null, 'Stage deck', 'მოდულური სცენა', array['0,4–1,2 მ']::text[], 'ალუმინის პლატფორმები, კიბეები, skirt.', 24),
+  ('STAGE', null, null, 'Riser', 'DJ და ბენდის რაიზერები', array['მობილური']::text[], 'დაბალი მობილური პლატფორმები.', 25),
+  ('TRUSS', null, null, 'Box truss roof', 'ტრასის გადახურვა', array['შავი', 'ვერცხლისფერი']::text[], 'სახურავი წყალგაუმტარი საფარით და ბალასტით.', 26),
+  ('TRUSS', null, null, 'Truss tower', 'ტრასის კოლონები', array['სადგამით']::text[], 'განათების, ეკრანებისა და დინამიკების დასაკიდი.', 27),
+  ('SCREEN', null, null, 'LED wall', 'LED ეკრანი', array['მოდულური', 'შიდა და გარე']::text[], 'სცენის ფონი, ვიდეო და ტრანსლაცია.', 28),
+  ('SCREEN', null, null, 'TV 55–75″', 'ტელევიზორები სადგამით', array['55–75″']::text[], 'პრეზენტაციები და რეგისტრაციის ზონა.', 29)
 ) as v(cat, brand, model, badge, name_ka, specs, description_ka, sort)
 join public.categories c on c.slug = v.cat
-where not exists (select 1 from public.equipment e where e.name_ka = v.name_ka);
+where not exists (select 1 from public.equipment e where e.badge = v.badge);
 
-insert into public.sets (code, name, audience_ka, screen_ka, stage_ka, roof_ka, light_ka, sound_ka, is_featured, sort) values
-  ('S', 'SET S', 'ქორწილი, წვეულება · 150-მდე სტუმარი', 'LED ეკრანი 3×2 მ', 'სცენა 4×3 მ, სიმაღლე 0,4 მ', 'ტრასის გადახურვა 5×4 მ', '4 moving head, 8 LED PAR', 'აქტიური აკუსტიკა + 2 საბვუფერი, 2 მიკროფონი', false, 1),
-  ('M', 'SET M', 'კორპორატიული, კონცერტი · 500-მდე სტუმარი', 'LED ეკრანი 5×3 მ', 'სცენა 8×6 მ, სიმაღლე 0,8 მ', 'ტრასის გადახურვა 9×7 მ', '8 moving head, 12 LED PAR, კვამლი', 'Line array 2×4 + 4 საბვუფერი, მონიტორები', true, 2),
-  ('L', 'SET L', 'ფესტივალი, ღია ცის კონცერტი · 500+ სტუმარი', 'LED ეკრანი 6×4 მ + გვერდითი ეკრანები', 'სცენა 12×8 მ, სიმაღლე 1,2 მ', 'ტრასის გადახურვა 13×9 მ', '12 moving head, 16 LED PAR, DMX', 'Line array 2×8 + 8 საბვუფერი, სრული მონიტორინგი', false, 3)
+insert into public.sets (code, name, audience_ka, screen_ka, stage_ka, roof_ka, light_ka, sound_ka, short_ka, is_featured, sort) values
+  ('S', 'SET S', 'ქორწილი ან წვეულება, 150-მდე სტუმარი', 'LED ეკრანი 3×2 მ', '4×3 მ, სიმაღლე 0,4 მ', 'ტრასი 5×4 მ', '4 moving head, 8 LED PAR', 'JBL PRX915 + 2 საბვუფერი', array['3×2', '4×3', '5×4', '4 MH', '2+2']::text[], false, 1),
+  ('M', 'SET M', 'კორპორატიული ან კონცერტი, 500-მდე სტუმარი', 'LED ეკრანი 5×3 მ', '8×6 მ, სიმაღლე 0,8 მ', 'ტრასი 9×7 მ', '8 moving head, 12 LED PAR, ნისლი', 'JBL line array 2×4 + 4 საბვუფერი', array['5×3', '8×6', '9×7', '8 MH', '2×4']::text[], true, 2),
+  ('L', 'SET L', 'ფესტივალი ან ღია ცის კონცერტი, 500-ზე მეტი', 'LED 6×4 მ + გვერდითი ეკრანები', '12×8 მ, სიმაღლე 1,2 მ', 'ტრასი 13×9 მ', '12 moving head, 16 LED PAR, DMX', 'JBL VTX 2×8 + 8 საბვუფერი', array['6×4', '12×8', '13×9', '12 MH', '2×8']::text[], false, 3)
 on conflict (code) do nothing;
 
 insert into public.settings (key, value) values

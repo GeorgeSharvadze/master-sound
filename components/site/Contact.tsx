@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitRequest } from "@/app/actions/request";
 import { EVENT_TYPES, SERVICES, type RequestState } from "@/lib/request-schema";
 import { PREFILL_EVENT, type Prefill } from "@/lib/prefill";
@@ -43,8 +43,8 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
         setServices([...SERVICES]);
         setNote((n) => `სეტი: ${d.line}\n` + n.replace(/^სეტი: .*\n?/, ""));
       } else {
-        setEquipment((list) => (list.includes(d.name) ? list : [...list, d.name]));
-        setNote((n) => `ტექნიკა: ${d.name}\n` + n.replace(/^ტექნიკა: .*\n?/, ""));
+        setEquipment(d.names);
+        setNote((n) => (d.names.length ? `ტექნიკა: ${d.names.join(", ")}\n` : "") + n.replace(/^ტექნიკა: .*\n?/, ""));
       }
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
@@ -67,10 +67,11 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
       <div className="wrap ct">
         <div>
           <h2>დაგეგმე შენი ღონისძიება</h2>
+          <p>შეავსე ფორმა და მზა შეტყობინებას WhatsApp-ში გაგვიგზავნი. პასუხს იმავე დღეს მიიღებ.</p>
           <ul className="info">
             {phones.filter(Boolean).length > 0 && (
               <li>
-                <b>TEL / WHATSAPP</b>
+                <small>ტელეფონი და WhatsApp</small>
                 {phones.filter(Boolean).map((p) => (
                   <span key={p} style={{ display: "block" }}>
                     <a href={`tel:+${p.replace(/\D/g, "")}`}>{formatPhone(p)}</a>
@@ -78,16 +79,19 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
                 ))}
               </li>
             )}
-            <li><b>WEB</b>mastersound.ge</li>
-            <li><b>CITY</b>თბილისი, საქართველო</li>
+            <li><small>ვებგვერდი</small>mastersound.ge</li>
+            <li><small>ქალაქი</small>თბილისი</li>
           </ul>
         </div>
         <form
           noValidate
-          action={(fd) => {
+          onSubmit={(e) => {
+            // Submit without React's automatic form reset, so a validation error keeps what was typed.
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
             setMsg(buildMessage(fd));
             setCopied("");
-            formAction(fd);
+            startTransition(() => formAction(fd));
           }}
         >
           <label>
@@ -99,7 +103,7 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
             </select>
           </label>
           <label>თარიღი<input name="event_date" type="date" />{fieldErr("event_date")}</label>
-          <label>ადგილი / ქალაქი<input name="place" placeholder="მაგ. თბილისი, ღია სივრცე" /></label>
+          <label>ადგილი<input name="place" placeholder="მაგ. თბილისი, ღია სივრცე" /></label>
           <label>
             სტუმრების რაოდენობა
             <input name="guests" type="number" min={1} inputMode="numeric" placeholder="მაგ. 300" />
@@ -132,7 +136,7 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
             დამატებითი ინფორმაცია
             <textarea
               name="note"
-              placeholder="სცენის ზომა, დრო, განსაკუთრებული მოთხოვნები…"
+              placeholder="სცენის ზომა, დრო, განსაკუთრებული მოთხოვნები"
               value={note}
               onChange={(e) => setNote(e.target.value)}
             />
@@ -154,9 +158,9 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
             )}
           </div>
           <div className={`out full${state.status === "ok" ? " show" : ""}`} ref={out} aria-live="polite">
-            <b>{state.status === "ok" && state.saved ? "მოთხოვნა მიღებულია ✓ მალე დაგიკავშირდებით." : "თქვენი მოთხოვნა"}</b>
+            <b>{state.status === "ok" && state.saved ? "მოთხოვნა მიღებულია ✓ მალე დაგიკავშირდებით." : "შენი მოთხოვნა"}</b>
             <pre>{msg}</pre>
-            <div className="row">
+            <div className="row2">
               {whatsapp && (
                 <a className="btn" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener">
                   WhatsApp-ით გაგზავნა
@@ -174,7 +178,7 @@ export function Contact({ whatsapp, phones }: { whatsapp: string; phones: string
                   }
                 }}
               >
-                {copied === "ok" ? "დაკოპირდა ✓" : copied === "fail" ? "მონიშნეთ ტექსტი ხელით" : "კოპირება"}
+                {copied === "ok" ? "დაკოპირდა" : copied === "fail" ? "მონიშნე ტექსტი ხელით" : "ტექსტის კოპირება"}
               </button>
             </div>
           </div>

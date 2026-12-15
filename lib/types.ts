@@ -13,7 +13,7 @@ export type Equipment = {
   /** Brand, e.g. "JBL". Null for generic items. */
   brand: string | null;
   model: string | null;
-  /** Short Latin label shown on the photo placeholder (e.g. "JBL", "WASH"). */
+  /** Latin label shown in the tech rider (e.g. "JBL VTX A12", "Wash MH"). */
   badge: string;
   name_ka: string;
   specs: string[];
@@ -37,6 +37,8 @@ export type EventSet = {
   roof_ka: string;
   light_ka: string;
   sound_ka: string;
+  /** Short values under the 5 console faders: screen, stage, roof, light, sound. */
+  short_ka: string[];
   price_from: number | null;
   is_featured: boolean;
   sort: number;

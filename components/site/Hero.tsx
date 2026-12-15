@@ -18,7 +18,6 @@ export function Hero() {
     <section className="hero" aria-label="მთავარი">
       <div className="wrap">
         <div>
-          <div className="eye">Sound · Light · Stage — Tbilisi</div>
           <h1>ხმა, რომელიც ღონისძიებას ქმნის</h1>
           <p className="lead">
             ხმის, განათების, სცენისა და გადახურვის ტექნიკა — მიტანით, მონტაჟით, ინჟინრით და

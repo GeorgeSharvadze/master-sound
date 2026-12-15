@@ -11,7 +11,7 @@
 | Path | What |
 |---|---|
 | `app/(site)/page.tsx` | Public landing page (static, revalidates every 60 s) |
-| `components/site/*` | Header, Hero, ServicesCarousel, Sets, Catalog, Events, Process, Contact, Footer |
+| `components/site/*` | Header, Hero, ServicesCarousel, Sets (master-fader console), Catalog (tech rider + floating list), How, Contact, Footer |
 | `app/actions/request.ts` | Contact form → `requests` table + Telegram notification |
 | `app/admin/*` | Admin panel: requests, equipment (CRUD + photos), sets, settings |
 | `lib/data.ts` | Cached reads from Supabase (`"use cache"`, tag `catalog`), with a static fallback |

@@ -67,7 +67,7 @@ const equipmentSchema = z.object({
   category_id: z.uuid("აირჩიეთ კატეგორია"),
   brand: z.string().trim().max(60).transform((v) => v || null),
   model: z.string().trim().max(80).transform((v) => v || null),
-  badge: z.string().trim().max(16),
+  badge: z.string().trim().min(1, "რაიდერის სახელი სავალდებულოა").max(40),
   name_ka: z.string().trim().min(1, "სახელი სავალდებულოა").max(120),
   description_ka: z.string().trim().max(1000),
   price_from: optNum,
@@ -180,8 +180,8 @@ const setSchema = z.object({
   roof_ka: z.string().trim().max(200),
   light_ka: z.string().trim().max(200),
   sound_ka: z.string().trim().max(200),
+  short_ka: z.array(z.string().max(12, "მოკლე მნიშვნელობა მაქს. 12 სიმბოლო")).length(5),
   price_from: optNum,
-  is_featured: z.boolean(),
 });
 
 export async function saveSet(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -189,7 +189,7 @@ export async function saveSet(_prev: FormState, fd: FormData): Promise<FormState
   const keys = ["id", "name", "audience_ka", "screen_ka", "stage_ka", "roof_ka", "light_ka", "sound_ka", "price_from"] as const;
   const parsed = setSchema.safeParse({
     ...Object.fromEntries(keys.map((k) => [k, String(fd.get(k) ?? "")])),
-    is_featured: fd.get("is_featured") === "on",
+    short_ka: Array.from({ length: 5 }, (_, i) => String(fd.get(`short_${i}`) ?? "").trim()),
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "შეამოწმეთ ველები." };
   const { id, ...row } = parsed.data;
