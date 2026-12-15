@@ -175,7 +175,6 @@ section{padding:clamp(64px,9vw,112px) 0}
     <h2>ყველაფერი, რაც ღონისძიებას სჭირდება</h2>
     <p class="lead">ოთხი მიმართულება, ერთი ტექნიკური გეგმა. ტექნიკა თავსებადია ერთმანეთთან, ამიტომ მონტაჟი სწრაფია და სიურპრიზები არ ხდება.</p>
     <div class="svc-grid" id="svcGrid"></div>
-    <p class="sample">აღჭურვილობის ჩამონათვალი სანიმუშოა — ჩაანაცვლეთ თქვენი რეალური პარკით.</p>
   </div>
 </section>
 
@@ -216,7 +215,6 @@ section{padding:clamp(64px,9vw,112px) 0}
     <h2>პაკეტები</h2>
     <p class="lead">დასაწყისისთვის აირჩიეთ ახლოს მდგომი ვარიანტი — ზუსტ კომპლექტს და ფასს ადგილისა და სტუმრების რაოდენობის მიხედვით დავთვლით.</p>
     <div class="pk" id="pk"></div>
-    <p class="sample">პაკეტების შემადგენლობა სანიმუშოა.</p>
   </div>
 </section>
 
@@ -269,8 +267,8 @@ fieldset input{min-height:0;width:18px;height:18px;accent-color:var(--acc)}
       <h2>მოგვწერეთ თქვენი ღონისძიების შესახებ</h2>
       <p class="lead">შეავსეთ ფორმა — შეტყობინება მზად იქნება WhatsApp-ში გასაგზავნად ან დასაკოპირებლად. პასუხს ჩვეულებრივ იმავე დღეს გიგზავნით.</p>
       <ul class="contact-list">
-        <li><b>ტელეფონი / WhatsApp</b><span id="phoneTxt">+995 ___ __ __ __</span></li>
-        <li><b>ელფოსტა</b><span>________@____.ge</span></li>
+        <li id="phoneLi" hidden><b>ტელეფონი / WhatsApp</b><span id="phoneTxt"></span></li>
+        <li><b>ვებგვერდი</b><span>mastersound.ge</span></li>
         <li><b>ქალაქი</b><span>თბილისი, საქართველო</span></li>
       </ul>
     </div>
@@ -365,7 +363,7 @@ footer a{text-decoration:none}
   });
 
   // form
-  if(PHONE) document.getElementById('phoneTxt').textContent = '+' + PHONE.replace(/(\d{3})(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5');
+  if(PHONE){document.getElementById('phoneTxt').textContent = '+' + PHONE.replace(/(\d{3})(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5');document.getElementById('phoneLi').hidden=false}
   const v = id => document.getElementById(id).value.trim();
   const out = document.getElementById('out'), msg = document.getElementById('msg'), wa = document.getElementById('wa');
   document.getElementById('f').addEventListener('submit',e=>{
