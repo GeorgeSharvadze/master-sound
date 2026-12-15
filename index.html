@@ -165,7 +165,18 @@ section{padding:clamp(72px,9vw,104px) 0}
 <style>
 .light{background:var(--paper);color:var(--black)}
 .light .eye{color:#5E5E5E}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,40px)}
+.svc-top .head{margin:0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:4px;border:1px solid var(--black);background:transparent;color:var(--black);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows button:hover{background:var(--black);color:var(--paper)}
+.arrows button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--black)}
+.svc-grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,3vw,32px);padding:0 clamp(16px,3vw,32px) 12px;margin:0 calc(-1*clamp(16px,3vw,32px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.svc-grid::-webkit-scrollbar{display:none}
+.svc-grid>.svc{flex:0 0 clamp(270px,30%,360px);scroll-snap-align:start}
+.dots{display:flex;gap:6px;margin-top:22px}
+.dots button{width:28px;height:4px;padding:0;border:0;background:#cfcfcc;cursor:pointer;border-radius:2px}
+.dots button[aria-current=true]{background:var(--red)}
 .svc{background:#fff;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:14px}
 .svc i{width:32px;height:4px;background:var(--black)}
 .svc:first-child i{background:var(--red)}
@@ -177,8 +188,12 @@ section{padding:clamp(72px,9vw,104px) 0}
 </style>
 <section class="light" id="services">
   <div class="wrap">
-    <div class="head"><div class="eye">01 — Services</div><h2>სერვისები</h2></div>
-    <div class="svc-grid" id="svcGrid"></div>
+    <div class="svc-top">
+      <div class="head"><div class="eye">01 — Services</div><h2>სერვისები</h2></div>
+      <div class="arrows"><button type="button" id="svcPrev" aria-label="წინა">←</button><button type="button" id="svcNext" aria-label="შემდეგი">→</button></div>
+    </div>
+    <div class="svc-grid" id="svcGrid" tabindex="0" aria-label="სერვისები — გადაფურცლე მარცხნივ ან მარჯვნივ"></div>
+    <div class="dots" id="svcDots"></div>
   </div>
 </section>
 
@@ -357,6 +372,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     {t:'გადახურვა',d:'ალუმინის box truss კონსტრუქცია, რომელიც სცენას წვიმისა და მზისგან იცავს.',l:['შავი და ვერცხლისფერი box truss','წყალგაუმტარი საფარი','განათებისა და ხმის ჩამოსაკიდი','ბალასტი და უსაფრთხოება']}
   ];
   document.getElementById('svcGrid').innerHTML = svc.map(s=>`<article class="svc"><i></i><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+  {
+    const sg=document.getElementById('svcGrid'), cards=[...sg.children], dots=document.getElementById('svcDots');
+    const pv=document.getElementById('svcPrev'), nx=document.getElementById('svcNext');
+    dots.innerHTML=cards.map((_,i)=>`<button type="button" aria-label="სერვისი ${i+1}"></button>`).join('');
+    const db=[...dots.children];
+    const cur=()=>{let i=0,best=1e9;cards.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-sg.offsetLeft-sg.scrollLeft-parseFloat(getComputedStyle(sg).paddingLeft));if(d<best){best=d;i=j}});return i};
+    const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));sg.scrollTo({left:cards[i].offsetLeft-sg.offsetLeft-parseFloat(getComputedStyle(sg).paddingLeft),behavior:'smooth'})};
+    const upd=()=>{const i=cur();db.forEach((d,j)=>d.setAttribute('aria-current',j===i));pv.disabled=sg.scrollLeft<4;nx.disabled=sg.scrollLeft+sg.clientWidth>=sg.scrollWidth-4};
+    pv.addEventListener('click',()=>go(cur()-1)); nx.addEventListener('click',()=>go(cur()+1));
+    db.forEach((d,j)=>d.addEventListener('click',()=>go(j)));
+    sg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+    let t;sg.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)});
+    const ro=new ResizeObserver(upd);ro.observe(sg);upd();
+  }
 
   const CATS = [['all','ყველა'],['SOUND','ხმა'],['LIGHT','განათება'],['STAGE','სცენა'],['TRUSS','გადახურვა'],['SCREEN','ეკრანი']];
   const gear = [
