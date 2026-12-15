@@ -45,6 +45,7 @@ section{padding:clamp(64px,9vw,112px) 0}
     <a class="logo" href="#"><i></i>MASTER SOUND</a>
     <nav>
       <a href="#services">სერვისები</a>
+      <a href="#builder">ააწყვე სცენა</a>
       <a href="#packages">პაკეტები</a>
       <a href="#process">როგორ ვმუშაობთ</a>
       <a href="#contact">კონტაქტი</a>
@@ -85,7 +86,7 @@ section{padding:clamp(64px,9vw,112px) 0}
       <p class="lead">კონცერტი, ქორწილი, კორპორატივი თუ ფესტივალი: ჩამოგიტანთ, ავაწყობთ, ვმართავთ ღონისძიების განმავლობაში და დავშლით. თქვენ მხოლოდ სტუმრებზე ფიქრობთ.</p>
       <div class="cta">
         <a class="btn" href="#request">მიიღეთ შეთავაზება</a>
-        <a class="btn ghost" href="#services">სერვისების ნახვა</a>
+        <a class="btn ghost" href="#builder">ააწყვე სცენა</a>
       </div>
       <div class="chips" role="group" aria-label="აჩვენე სცენაზე">
         <button class="chip" data-p="sound" aria-pressed="false"><span></span>ხმა</button>
@@ -175,6 +176,61 @@ section{padding:clamp(64px,9vw,112px) 0}
     <h2>ყველაფერი, რაც ღონისძიებას სჭირდება</h2>
     <p class="lead">ოთხი მიმართულება, ერთი ტექნიკური გეგმა. ტექნიკა თავსებადია ერთმანეთთან, ამიტომ მონტაჟი სწრაფია და სიურპრიზები არ ხდება.</p>
     <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<style>
+.bld{background:var(--night);color:#fff}
+.bld .lead{color:#b9b9c4}
+.bld-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.bld-view{background:#121218;border-radius:24px;padding:12px;border:1px solid #23232c}
+.bld-view svg{width:100%;height:auto;display:block}
+.ctl{display:grid;gap:18px}
+.ctl .grp{display:grid;gap:8px}
+.ctl .lbl{font-size:14px;color:#b9b9c4;display:flex;justify-content:space-between}
+.ctl .lbl b{color:#fff;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;min-width:52px;padding:0 14px;border-radius:12px;border:1.5px solid #34343e;background:#17171d;color:#fff;font:500 15px "Noto Sans Georgian",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,#17171d)}
+.spec{margin-top:22px;background:#121218;border:1px solid #23232c;border-radius:20px;padding:20px}
+.spec h3{font-size:18px;margin-bottom:10px}
+.spec ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.spec li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #23232c;padding-bottom:8px}
+.spec li span:last-child{font-weight:700;text-align:right}
+.spec .note{font-size:13px;color:#8d8d99;margin:12px 0 16px}
+.big{display:flex;gap:24px;flex-wrap:wrap;margin:14px 4px 4px}
+.big div{font-size:13px;color:#9d9daa}.big b{display:block;font:800 30px/1.1 Archivo,sans-serif;color:#fff}
+.bld-grid>div:first-child{position:sticky;top:84px}
+@media(max-width:900px){.bld-grid{grid-template-columns:minmax(0,1fr)}.bld-grid>div:first-child{position:static}}
+</style>
+<section class="bld" id="builder">
+  <div class="wrap">
+    <h2>ააწყვეთ თქვენი სცენა</h2>
+    <p class="lead">აირჩიეთ ზომა, სიმაღლე, გადახურვა, განათება და ხმა — ნახატი და ტექნიკის სია მაშინვე განახლდება. შემდეგ ერთი ღილაკით გამოგვიგზავნეთ.</p>
+    <div class="bld-grid">
+      <div>
+        <div class="bld-view">
+          <svg id="bsvg" viewBox="0 0 800 440" role="img" aria-label="სცენის წინა ხედი არჩეული პარამეტრებით"></svg>
+        </div>
+        <div class="big" id="big"></div>
+      </div>
+      <div>
+        <div class="ctl">
+          <div class="grp"><div class="lbl">სცენის სიგანე <b id="vW"></b></div><div class="seg" data-k="W"></div></div>
+          <div class="grp"><div class="lbl">სცენის სიღრმე <b id="vD"></b></div><div class="seg" data-k="D"></div></div>
+          <div class="grp"><div class="lbl">სცენის სიმაღლე <b id="vH"></b></div><div class="seg" data-k="H"></div></div>
+          <div class="grp"><div class="lbl">გადახურვა</div><div class="seg" data-k="R"></div></div>
+          <div class="grp"><div class="lbl">Moving head პროჟექტორები</div><div class="seg" data-k="L"></div></div>
+          <div class="grp"><div class="lbl">ხმის სისტემა</div><div class="seg" data-k="S"></div></div>
+        </div>
+        <div class="spec">
+          <h3>რა შედის</h3>
+          <ul id="specList"></ul>
+          <p class="note">რაოდენობები სავარაუდოა — ზუსტ სიას ადგილის ნახვის შემდეგ ინჟინერი დაგიდასტურებთ.</p>
+          <a class="btn" href="#request" id="bSend">ამ კონფიგურაციის მოთხოვნა</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -390,6 +446,130 @@ footer a{text-decoration:none}
     catch{e.target.textContent='მონიშნეთ ტექსტი ხელით'}
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---------- სცენის კონსტრუქტორი ----------
+  const OPT = {
+    W:{v:[4,6,8,10,12],f:x=>x+' მ'},
+    D:{v:[2,4,6,8],f:x=>x+' მ'},
+    H:{v:[0.4,0.6,0.8,1,1.2],f:x=>String(x).replace('.',',')+' მ'},
+    R:{v:[1,0],f:x=>x?'კი':'არა'},
+    L:{v:[0,4,6,8,12],f:x=>x?String(x):'არა'},
+    S:{v:['s','m','l'],f:x=>({s:'მცირე',m:'საშუალო',l:'დიდი'})[x]}
+  };
+  const st = {W:8,D:6,H:0.8,R:1,L:6,S:'m'};
+  const SND = {
+    s:{name:'მცირე · 100-მდე სტუმარი',tops:2,subs:2,mon:2,line:false},
+    m:{name:'საშუალო · 500-მდე სტუმარი',tops:8,subs:4,mon:4,line:true},
+    l:{name:'დიდი · 500+ სტუმარი',tops:16,subs:8,mon:6,line:true}
+  };
+  document.querySelectorAll('.seg[data-k]').forEach(seg=>{
+    const k = seg.dataset.k;
+    seg.innerHTML = OPT[k].v.map((x,i)=>`<button type="button" data-i="${i}">${OPT[k].f(x)}</button>`).join('');
+    seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=OPT[k].v[b.dataset.i];renderB()});
+  });
+
+  const calc = () => {
+    const decks = st.W*st.D/2, sw = st.W+1, sd = st.D+1, TH = 7;
+    const truss = st.R ? 4*TH + 2*sw + 2*sd : 0;
+    const s = SND[st.S];
+    return {decks, sw, sd, TH, truss, s, skirt: st.W + 2*st.D, stairs: st.W>=8?2:1, par: st.L?Math.max(4,st.L):4};
+  };
+
+  const renderB = () => {
+    document.querySelectorAll('.seg[data-k]').forEach(seg=>{
+      const k = seg.dataset.k;
+      seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', OPT[k].v[b.dataset.i]===st[k]));
+    });
+    vW.textContent = OPT.W.f(st.W); vD.textContent = OPT.D.f(st.D); vH.textContent = OPT.H.f(st.H);
+    const c = calc();
+
+    // drawing — front view, 40px per metre
+    const M = 40, G = 392, cx = 400;
+    const sx = cx - st.W*M/2, sh = st.H*M, sy = G - sh;
+    const rx = cx - c.sw*M/2, rw = c.sw*M, top = G - c.TH*M, tw = 14;
+    let g = `<defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7c4" stop-opacity=".8"/><stop offset="1" stop-color="#ff3d2e" stop-opacity="0"/></linearGradient>
+      <pattern id="lt2" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="#9a9aa6" stroke-width="1"/></pattern></defs>
+      <rect x="0" y="${G}" width="800" height="48" fill="#0c0c11"/>`;
+    // metre ruler
+    g += `<g font-size="12" fill="#6f6f7c" font-family="Archivo,sans-serif"><path d="M${sx} ${G+22}h${st.W*M}" stroke="#55555f"/><path d="M${sx} ${G+16}v12M${sx+st.W*M} ${G+16}v12" stroke="#55555f"/><text x="${cx}" y="${G+40}" text-anchor="middle">${st.W} მ</text></g>`;
+    if(st.R){
+      g += `<polygon points="${rx-10},${top} ${cx},${top-34} ${rx+rw+10},${top}" fill="#1f1f27" stroke="#ff3d2e" stroke-width="2"/>
+        <rect x="${rx}" y="${top}" width="${rw}" height="${tw}" fill="url(#lt2)" stroke="#9a9aa6" stroke-width="1.5"/>
+        <rect x="${rx}" y="${top}" width="${tw}" height="${G-top}" fill="url(#lt2)" stroke="#9a9aa6" stroke-width="1.5"/>
+        <rect x="${rx+rw-tw}" y="${top}" width="${tw}" height="${G-top}" fill="url(#lt2)" stroke="#9a9aa6" stroke-width="1.5"/>
+        <rect x="${rx-8}" y="${G-6}" width="${tw+16}" height="6" fill="#6b6b78"/><rect x="${rx+rw-tw-8}" y="${G-6}" width="${tw+16}" height="6" fill="#6b6b78"/>
+        <text x="${rx+rw+16}" y="${top+60}" font-size="12" fill="#6f6f7c" font-family="Archivo,sans-serif">${c.TH} მ</text>`;
+    }
+    // lights
+    const n = st.L, ly = st.R ? top+tw : sy-150;
+    if(n){
+      const span = (st.R ? rw-60 : st.W*M-20);
+      for(let i=0;i<n;i++){
+        const x = cx - span/2 + (n===1?span/2:span*i/(n-1));
+        const len = sy - ly - 6;
+        g += `<polygon class="beam" points="${x},${ly+8} ${x-len*.16},${sy} ${x+len*.16},${sy}" fill="url(#bb)"/>
+          <rect x="${x-8}" y="${ly}" width="16" height="9" rx="2" fill="#2b2b33" stroke="#9a9aa6"/>`;
+        if(!st.R) g += `<path d="M${x} ${ly}v-0" />`;
+      }
+      if(!st.R) g += `<path d="M${cx-span/2-10} ${ly}h${span+20}" stroke="#55555f" stroke-width="3"/><path d="M${cx-span/2-10} ${ly}V${G}M${cx+span/2+10} ${ly}V${G}" stroke="#55555f" stroke-width="3"/>`;
+    }
+    // stage
+    g += `<rect x="${sx}" y="${sy}" width="${st.W*M}" height="${sh}" fill="#22222b"/><rect x="${sx}" y="${sy}" width="${st.W*M}" height="5" fill="#3a3a46"/><path d="M${sx} ${sy+5}h${st.W*M}" stroke="#ff3d2e" stroke-width="2"/>`;
+    for(let i=1;i<st.W/2;i++) g += `<path d="M${sx+i*2*M} ${sy+5}V${G}" stroke="#2e2e38"/>`;
+    // stairs
+    const stp = Math.max(2,Math.round(st.H/0.2));
+    for(let i=0;i<stp;i++) g += `<rect x="${sx+st.W*M+2+i*8}" y="${sy+i*sh/stp}" width="${stp*8-i*8}" height="${sh/stp}" fill="#2c2c36" stroke="#1a1a22"/>`;
+    // person for scale (1.8 m)
+    const px = sx + st.W*M*0.3, pH = 1.8*M;
+    g += `<g fill="#55555f"><circle cx="${px}" cy="${sy-pH+6}" r="6"/><rect x="${px-6}" y="${sy-pH+13}" width="12" height="${pH-30}" rx="5"/><rect x="${px-5}" y="${sy-18}" width="4" height="18"/><rect x="${px+1}" y="${sy-18}" width="4" height="18"/></g>`;
+    // sound
+    const s = c.s, outL = (st.R?rx:sx) - 12, outR = (st.R?rx+rw:sx+st.W*M) + 12;
+    const subW = 34, subH = 30, nsub = s.subs/2;
+    [[outL,-1],[outR,1]].forEach(([x0,d])=>{
+      const x = d<0 ? x0-subW : x0 + (st.R?0:stp*8+4);
+      for(let i=0;i<nsub;i++) g += `<rect x="${x}" y="${G-subH*(i+1)}" width="${subW}" height="${subH-2}" rx="2" fill="#1c1c23" stroke="#7a7a88"/><circle cx="${x+subW/2}" cy="${G-subH*(i+.5)-1}" r="9" fill="#0f0f14" stroke="#ff3d2e" stroke-width="1.5"/>`;
+      if(s.line){
+        const n2 = s.tops/2, hy = st.R ? top+tw+6 : G-subH*nsub-n2*12-40;
+        if(st.R) g += `<path d="M${x+subW/2} ${top+tw}v6" stroke="#9a9aa6"/>`;
+        for(let i=0;i<n2;i++) g += `<path d="M${x+2} ${hy+i*13}h${subW-4}l-3 11h-${subW-10}z" fill="#1c1c23" stroke="#7a7a88"/>`;
+      } else {
+        g += `<rect x="${x+4}" y="${G-subH*nsub-44}" width="${subW-8}" height="40" rx="3" fill="#1c1c23" stroke="#7a7a88"/><circle cx="${x+subW/2}" cy="${G-subH*nsub-18}" r="7" fill="#0f0f14" stroke="#ff3d2e" stroke-width="1.5"/>`;
+      }
+    });
+    bsvg.innerHTML = g;
+
+    document.getElementById('big').innerHTML =
+      `<div><b>${st.W*st.D} მ²</b>სცენის ფართი</div><div><b>${c.decks}</b>პლატფორმა 2×1 მ</div>` + (st.R?`<div><b>${c.truss} მ</b>ტრასი</div>`:'');
+
+    const rows = [
+      ['სცენის პლატფორმა 2×1 მ', c.decks+' ც'],
+      ['სიმაღლე / ფეხები', OPT.H.f(st.H)],
+      ['კიბე', c.stairs+' ც'],
+      ['სცენის ქსოვილი (skirt)', c.skirt+' მ'],
+      ...(st.R?[['ტრასის გადახურვა', `${c.sw}×${c.sd} მ, ${c.TH} მ სიმაღლე`],['Box truss სულ', c.truss+' მ'],['წყალგაუმტარი საფარი','კი']]:[]),
+      ...(st.L?[['Moving head', st.L+' ც'],['LED PAR', c.par+' ც'],['DMX პულტი + ოპერატორი','კი']]:[]),
+      ['ხმა', s.name],
+      [s.line?'Line array მოდული':'აქტიური დინამიკი', s.tops+' ც'],
+      ['საბვუფერი', s.subs+' ც'],
+      ['სცენის მონიტორი', s.mon+' ც'],
+      ['ციფრული პულტი + ინჟინერი','კი']
+    ];
+    specList.innerHTML = rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
+  };
+  const vW = document.getElementById('vW'), vD = document.getElementById('vD'), vH = document.getElementById('vH');
+  const bsvg = document.getElementById('bsvg'), specList = document.getElementById('specList');
+  renderB();
+
+  document.getElementById('bSend').addEventListener('click',()=>{
+    const c = calc();
+    const txt = `კონფიგურაცია: სცენა ${st.W}×${st.D} მ, სიმაღლე ${OPT.H.f(st.H)}` +
+      (st.R?`, გადახურვა ${c.sw}×${c.sd} მ`:', გადახურვის გარეშე') +
+      (st.L?`, ${st.L} moving head`:'') + `, ხმა: ${c.s.name}`;
+    const note = document.getElementById('note');
+    note.value = txt + '\n' + note.value.replace(/^კონფიგურაცია: .*\n?/,'');
+    const want = {'ხმა':1,'სცენა':1,'გადახურვა':st.R,'განათება':st.L};
+    document.querySelectorAll('fieldset input').forEach(i=>i.checked=!!want[i.value]);
+  });
 }
 </script>
 </body>
