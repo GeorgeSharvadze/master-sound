@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    // Equipment photo uploads go through a Server Action (Vercel caps bodies at 4.5 MB).
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   images: {
     // Equipment photos from the Supabase Storage "equipment" bucket.
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
