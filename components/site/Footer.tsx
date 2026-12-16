@@ -6,7 +6,7 @@ export function Footer({ settings, year }: { settings: Settings; year: number })
     ["Instagram", settings.instagram],
     ["Facebook", settings.facebook],
     ["TikTok", settings.tiktok],
-  ] as const;
+  ].filter(([, url]) => Boolean(url));
   return (
     <footer>
       <div className="wrap">
@@ -15,13 +15,15 @@ export function Footer({ settings, year }: { settings: Settings; year: number })
           <span style={{ color: "#F4F4F2" }}>MASTER<br />SOUND</span>
         </a>
         <span>© {year} Master Sound, თბილისი</span>
-        <nav style={{ display: "flex", gap: 20 }}>
-          {social.map(([name, url]) => (
-            <a key={name} href={url || "#"} {...(url ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-              {name}
-            </a>
-          ))}
-        </nav>
+        {social.length > 0 && (
+          <nav style={{ display: "flex", gap: 20 }} aria-label="სოციალური ქსელები">
+            {social.map(([name, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer">
+                {name}
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
     </footer>
   );
