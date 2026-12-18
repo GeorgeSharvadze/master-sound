@@ -24,6 +24,9 @@ Social links that are empty strings are hidden automatically. Put full URLs when
 
 ## Brand rules (brand book)
 - Colors: black #0E0E0E, paper #F4F4F2, red #E5352B (accent only, never large backgrounds except the contact section), console #161616.
+- Use the CSS variables in `app/globals.css` `:root`, never new hex values. Greys on dark: `--t1` #E4E4E2, `--t2` #B5B5B5, `--t3` #A3A3A3, `--t4` #8A8A8A (lowest allowed for text). Lines: `--line`, `--line-2`, `--line-strong`. On light: `--ink-2`, `--ink-3`, `--paper-line`, `--paper-line-2`.
+- White text on red uses `--red-600` #CC2C23 (hover `--red-700`), because white on #E5352B is only 4.3:1. Keep #E5352B for accents, faders and large type.
+- Minimum text size 12px. Radii: 4px controls, 8px cards and panels, 999px pills only.
 - Fonts: Noto Sans Georgian for all text; Michroma only for Latin uppercase labels and numbers.
 - Buttons radius 4px, cards 8px. Mobile first, tap targets at least 44px. Respect `prefers-reduced-motion`.
 - Logo: two identical faders with ticks, no red, no frame.
