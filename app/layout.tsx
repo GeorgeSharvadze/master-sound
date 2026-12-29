@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   applicationName: "Master Sound",
   alternates: { canonical: "/" },
+  // Google Search Console ownership. Removing this tag un-verifies the property.
+  verification: { google: "XRua9cQOFbLVuUeelM8tIe-5U1X7DpPcw62snlPIsX4" },
   openGraph: {
     type: "website",
     url: "https://mastersound.ge",
